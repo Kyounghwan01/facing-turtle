@@ -1,0 +1,22 @@
+[package]
+name = "facing-turtle"
+version = "0.1.0"
+description = "거북목 방지 앱"
+authors = ["Kyounghwan"]
+edition = "2021"
+
+[lib]
+name = "facing_turtle_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-opener = "2"
+tauri-plugin-autostart = "2"
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
