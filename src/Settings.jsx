@@ -5,15 +5,15 @@ import { enable, disable, isEnabled } from "@tauri-apps/plugin-autostart";
 // eslint-disable-next-line no-unused-vars
 import "./Settings.css";
 
-// 얼굴이 프레임의 이 비율 이하면 "너무 가까움" (가까울수록 faceRatio가 작아짐)
-// 60cm 기준: 약 0.20
+// 얼굴이 프레임의 이 비율 이상이면 "너무 가까움" (가까울수록 faceRatio가 커짐)
+// ratio ∝ 1/distance → threshold = 0.20 * 60 / D
 const CLOSE_THRESHOLD_MAP = {
-  40: 0.13,
-  50: 0.15,
+  40: 0.30,
+  50: 0.24,
   60: 0.20,
-  70: 0.23,
-  80: 0.27,
-  90: 0.30,
+  70: 0.17,
+  80: 0.15,
+  90: 0.13,
 };
 
 function getThreshold(distanceCm) {
@@ -92,7 +92,7 @@ export default function Settings() {
       setConnected(true);
       if (detected) setDebugRatio(faceRatio);
 
-      if (detected && faceRatio <= threshold) {
+      if (detected && faceRatio >= threshold) {
         tooCloseFrames.current += 1;
         setStatus("너무 가까움! 😰");
 
